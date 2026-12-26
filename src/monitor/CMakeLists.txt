@@ -18,12 +18,14 @@ else()
     list(APPEND kdenlive_SRCS
         monitor/videowidget.cpp
         monitor/openglvideowidget.cpp
+        monitor/vulkanframeimporter.cpp
     )
 endif()
 
 set(kdenlive_SRCS
     ${kdenlive_SRCS}
     monitor/abstractmonitor.cpp
+    monitor/gpupreview.cpp
     monitor/monitor.cpp
     monitor/monitormanager.cpp
     monitor/recmanager.cpp

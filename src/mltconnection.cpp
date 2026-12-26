@@ -9,6 +9,7 @@ SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 #include "kdenlivesettings.h"
 #include "mainwindow.h"
 #include "mlt_config.h"
+#include "monitor/gpupreview.h"
 #include <KLocalizedString>
 #include <KUrlRequester>
 #include <KUrlRequesterDialog>
@@ -111,6 +112,7 @@ MltConnection::MltConnection(const QString &mltPath)
         producersList << producers->get_name(i);
     }
     KdenliveSettings::setProducerslist(producersList);
+    GpuPreview::init();
     mlt_log_set_level(MLT_LOG_ERROR);
     mlt_log_set_callback(mlt_log_handler);
     refreshLumas();
