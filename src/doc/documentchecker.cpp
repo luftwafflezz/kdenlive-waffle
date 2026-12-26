@@ -1249,7 +1249,7 @@ QString DocumentChecker::fixLutFile(const QString &file)
 #ifdef Q_OS_WIN
     searchPath.cd(QStringLiteral("data/luts/"));
 #else
-    searchPath.cd(QStringLiteral("../share/kdenlive/luts/"));
+    searchPath.cd(QStringLiteral("../share/kdenlive-waffle/luts/"));
 #endif
     QString fname = QFileInfo(file).fileName();
     QFileInfo result(searchPath, fname);
@@ -1291,7 +1291,7 @@ QString DocumentChecker::fixLumaPath(const QString &file)
 #ifdef Q_OS_WIN
     searchPath.cd(QStringLiteral("data/"));
 #else
-    searchPath.cd(QStringLiteral("../share/kdenlive/"));
+    searchPath.cd(QStringLiteral("../share/kdenlive-waffle/"));
 #endif
     if (file.contains(QStringLiteral("/PAL"))) {
         searchPath.cd(QStringLiteral("lumas/PAL/"));

@@ -133,7 +133,7 @@ static void resetConfig()
     }
 
     // Delete xml ui rc file
-    const QString configFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("kxmlgui5/kdenlive/kdenliveui.rc"));
+    const QString configFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("kxmlgui5/kdenlive-waffle/kdenliveui.rc"));
 
     if (configFile.isEmpty()) {
         return;
@@ -152,7 +152,7 @@ static void resetConfig()
         if (!shortcuts.isNull()) {
             qDebug() << "==== FOUND CUSTOM SHORTCUTS!!!";
             // Copy the original settings and append custom shortcuts
-            QFile f2(QStringLiteral(":/kxmlgui5/kdenlive/kdenliveui.rc"));
+            QFile f2(QStringLiteral(":/kxmlgui5/kdenlive-waffle/kdenliveui.rc"));
             if (f2.exists() && f2.open(QIODevice::ReadOnly)) {
                 QDomDocument doc2;
                 doc2.setContent(&f2);
@@ -281,17 +281,17 @@ int main(int argc, char *argv[])
         break;
     }
     if (!packageName.isEmpty()) {
-        KConfig::setMainConfigName(QStringLiteral("kdenlive-%1rc").arg(packageName));
+        KConfig::setMainConfigName(QStringLiteral("kdenlive-waffle-%1rc").arg(packageName));
     }
 
     KLocalizedString::setApplicationDomain("kdenlive");
 
     // Create KAboutData
-    QString otherText = i18n("Please report bugs to <a href=\"%1\">%2</a>", QStringLiteral("https://bugs.kde.org/enter_bug.cgi?product=kdenlive"),
-                             QStringLiteral("https://bugs.kde.org/"));
+    QString otherText = i18n("Please report bugs to <a href=\"%1\">%2</a>", QStringLiteral("https://github.com/luftwafflezz/KdenLive-waffle/issues"),
+                             QStringLiteral("https://github.com/luftwafflezz/KdenLive-waffle/issues"));
 
-    KAboutData aboutData(QByteArray("kdenlive"), i18n("Kdenlive"), KDENLIVE_VERSION, i18n("An open source video editor."), KAboutLicense::GPL_V3,
-                         i18n("Copyright © 2007–2025 Kdenlive authors"), otherText, QStringLiteral("https://kdenlive.org"));
+    KAboutData aboutData(QByteArray("kdenlive-waffle"), QStringLiteral("KdenLive-waffle"), KDENLIVE_VERSION, QStringLiteral("An unofficial fork of the Kdenlive video editor."), KAboutLicense::GPL_V3,
+                         i18n("Copyright © 2007–2025 Kdenlive authors"), otherText, QStringLiteral("https://github.com/luftwafflezz/KdenLive-waffle"));
     // main developers (alphabetical)
     aboutData.addAuthor(i18n("Jean-Baptiste Mardelle"), i18n("Core team member, main developer and maintainer, MLT, and KDE SC 4 / KF5 port"), QStringLiteral("jb@kdenlive.org"));
     // active developers with major involvement
@@ -315,7 +315,7 @@ int main(int argc, char *argv[])
     aboutData.addCredit(i18n("Massimo Stella"), i18n("Core team member, expert advice, testing"));
 
     aboutData.setTranslator(i18n("NAME OF TRANSLATORS"), i18n("EMAIL OF TRANSLATORS"));
-    aboutData.setOrganizationDomain(QByteArray("kde.org"));
+    aboutData.setOrganizationDomain(QByteArray("luftwafflezz.github.io"));
 
     aboutData.addComponent(aboutData.displayName(), QString(), KDENLIVE_FULL_VERSION_STRING, aboutData.homepage());
 
@@ -324,7 +324,7 @@ int main(int argc, char *argv[])
     aboutData.addComponent(i18n("FFmpeg"), i18n("A complete, cross-platform solution to record, convert and stream audio and video."),
                            QString::fromLocal8Bit(av_version_info()), QStringLiteral("https://ffmpeg.org"));
 
-    aboutData.setDesktopFileName(QStringLiteral("org.kde.kdenlive"));
+    aboutData.setDesktopFileName(QStringLiteral("io.github.luftwafflezz.kdenlive-waffle"));
 
     // Set application data
     KAboutData::setApplicationData(aboutData);

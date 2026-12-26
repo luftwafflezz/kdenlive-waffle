@@ -1,5 +1,5 @@
 <RCC>
-    <qresource prefix="/kxmlgui5/kdenlive">
+    <qresource prefix="/kxmlgui5/kdenlive-waffle">
         <file>kdenliveui.rc</file>
     </qresource>
     <qresource prefix="/data">

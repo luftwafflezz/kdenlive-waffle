@@ -231,14 +231,19 @@ if (APPLE)
 # Apple app package
 set_target_properties(kdenlive PROPERTIES MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/../data/Info.plist)
 set_target_properties(kdenlive PROPERTIES
-    MACOSX_BUNDLE_DISPLAY_NAME "Kdenlive"
-    MACOSX_BUNDLE_BUNDLE_NAME "Kdenlive"
+    MACOSX_BUNDLE_DISPLAY_NAME "KdenLive-waffle"
+    MACOSX_BUNDLE_BUNDLE_NAME "KdenLive-waffle"
     MACOSX_BUNDLE_LONG_VERSION_STRING "Kdenlive ${KDENLIVE_VERSION}"
     MACOSX_BUNDLE_SHORT_VERSION_STRING "${RELEASE_SERVICE_VERSION_MAJOR}.${RELEASE_SERVICE_VERSION_MINOR}"
     MACOSX_BUNDLE_BUNDLE_VERSION "${KDENLIVE_VERSION}"
-    MACOSX_BUNDLE_GUI_IDENTIFIER "org.kde.Kdenlive"
+    MACOSX_BUNDLE_GUI_IDENTIFIER "io.github.luftwafflezz.kdenlive-waffle"
     MACOSX_BUNDLE_COPYRIGHT "2000-2022 The Kdenlive Authors")
 #set_target_properties(kdenlive PROPERTIES MACOSX_BUNDLE ON)
+endif()
+
+if(UNIX AND NOT APPLE)
+    # Lets the fork sit beside an installed Kdenlive
+    set_target_properties(kdenlive PROPERTIES OUTPUT_NAME kdenlive-waffle)
 endif()
 
 target_link_libraries(kdenlive PUBLIC kdenliveLib kdenliveLibplugin)

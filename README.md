@@ -1,5 +1,13 @@
 ![](data/pics/kdenlive-logo.png)
 
+# KdenLive-waffle
+
+An unofficial personal fork of [Kdenlive](https://kdenlive.org), based on release 26.12.0, that aims to give the
+monitor a working GPU preview. It is not affiliated with or supported by KDE or the Kdenlive team: please report
+problems with this fork [here](https://github.com/luftwafflezz/KdenLive-waffle/issues), not to them.
+
+The rest of this file is the original Kdenlive README.
+
 # Kdenlive
 
 Kdenlive is a powerful, free and open-source video editor that brings professional-grade video editing capabilities to everyone. Whether you're creating a simple family video or working on a complex project, Kdenlive provides the tools you need to bring your vision to life.

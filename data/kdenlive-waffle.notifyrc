@@ -1,6 +1,6 @@
 [Global]
 IconName=kdenlive
-DesktopEntry=org.kde.kdenlive
+DesktopEntry=io.github.luftwafflezz.kdenlive-waffle
 Comment=Kdenlive
 Comment[ar]=كدنلايف
 Comment[ast]=Kdenlive

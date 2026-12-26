@@ -184,7 +184,7 @@ endif()
 if(APPLE)
     set(DATA_INSTALL_PREFIX "")
 else()
-    set(DATA_INSTALL_PREFIX "/kdenlive")
+    set(DATA_INSTALL_PREFIX "/kdenlive-waffle")
 endif()
 
 # Get current version.

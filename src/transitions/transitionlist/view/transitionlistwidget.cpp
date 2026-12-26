@@ -204,7 +204,7 @@ void TransitionListWidget::generatePreviews()
 
         // If still not found, try relative to application directory
         if (scriptPath.isEmpty()) {
-            scriptPath = QCoreApplication::applicationDirPath() + QStringLiteral("/../share/kdenlive/scripts/generate_transition_previews.py");
+            scriptPath = QCoreApplication::applicationDirPath() + QStringLiteral("/../share/kdenlive-waffle/scripts/generate_transition_previews.py");
             if (!QFile::exists(scriptPath)) {
                 scriptPath = QCoreApplication::applicationDirPath() + QStringLiteral("/scripts/generate_transition_previews.py");
             }
