@@ -616,10 +616,8 @@ int main(int argc, char *argv[])
                 progArgs << QString(argv[i]);
             }
         }
-        auto *restart = new QProcess;
-        restart->start(app.applicationFilePath(), progArgs);
-        restart->waitForReadyRead();
-        restart->waitForFinished(1000);
+        // Detached, so that this process and its memory don't stay around while the new one starts
+        QProcess::startDetached(app.applicationFilePath(), progArgs);
         result = EXIT_SUCCESS;
     }
     return result;
