@@ -52,6 +52,7 @@ SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 #include "filefilter.h"
 #include "lib/localeHandling.h"
 #include "mltcontroller/clipcontroller.h"
+#include "monitor/gpupreview.h"
 #include "monitor/monitor.h"
 #include "monitor/monitormanager.h"
 #include "monitor/scopes/audiographspectrum.h"
@@ -3731,6 +3732,7 @@ void MainWindow::slotCopyDebugInfo()
     if (m_clipMonitor) {
         debuginfo.append(QStringLiteral("GPU: %1\n").arg(m_clipMonitor->getGPUInfo().join(QLatin1Char('/'))));
     }
+    debuginfo.append(QStringLiteral("GPU preview: %1\n").arg(GpuPreview::isActive() ? QStringLiteral("enabled") : QStringLiteral("disabled")));
     debuginfo.append(QStringLiteral("Movit (GPU): %1\n").arg(KdenliveSettings::gpu_accel() ? QStringLiteral("enabled") : QStringLiteral("disabled")));
     debuginfo.append(QStringLiteral("Track Compositing: %1\n").arg(TransitionsRepository::get()->getCompositingTransition()));
     QClipboard *clipboard = QApplication::clipboard();

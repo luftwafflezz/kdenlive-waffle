@@ -15,6 +15,7 @@
 #include "videowidget.h"
 #include "bin/model/markersortmodel.h"
 #include "core.h"
+#include "gpupreview.h"
 #include "kdenlivesettings.h"
 #include "monitor/monitor.h"
 #include "monitor/view/qmliconprovider.hpp"
@@ -867,7 +868,8 @@ int VideoWidget::reconfigure()
             }
         } else {
             // A & B
-            m_consumer->set("mlt_image_format", "yuv422");
+            const bool gpuFrames = GpuPreview::isActive() && !serviceName.startsWith(QLatin1String("decklink"));
+            m_consumer->set("mlt_image_format", gpuFrames ? "vulkan" : "yuv422");
         }
         m_displayEvent.reset(m_consumer->listen("consumer-frame-show", this, mlt_listener(on_frame_show)));
 
