@@ -180,16 +180,29 @@ bool VulkanFrameImporter::setup()
                                                              "  coordinates = vertex;"
                                                              "}");
     // The exported picture is scRGB: linear, BT.709 primaries, 1.0 is 80 nits. SDR white is 203 nits there, and
-    // black is the 0.005 nits that the module sets for the display. Undo the BT.1886 curve that libplacebo
-    // applied between those two, to get the same R'G'B' values as a CPU frame.
-    m_shader->addShaderFromSourceCode(QOpenGLShader::Fragment, "uniform sampler2D tex;"
-                                                               "varying highp vec2 coordinates;"
-                                                               "void main(void) {"
-                                                               "  highp vec3 light = texture2D(tex, coordinates).rgb * (80.0 / 203.0);"
-                                                               "  highp float black = pow(0.005 / 203.0, 1.0 / 2.4);"
-                                                               "  highp vec3 color = (pow(clamp(light, 0.0, 1.0), vec3(1.0 / 2.4)) - black) / (1.0 - black);"
-                                                               "  gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);"
-                                                               "}");
+    // black is the 0.005 nits that the module sets for the display. Undo the curve that libplacebo applied
+    // between those two, to get the same R'G'B' values as a CPU frame.
+    m_shader->addShaderFromSourceCode(QOpenGLShader::Fragment,
+                                      "uniform sampler2D tex;"
+                                      "uniform int curve;"
+                                      "varying highp vec2 coordinates;"
+                                      "void main(void) {"
+                                      "  highp vec3 light = clamp(texture2D(tex, coordinates).rgb * (80.0 / 203.0), 0.0, 1.0);"
+                                      "  highp float minimum = 0.005 / 203.0;"
+                                      "  highp vec3 color;"
+                                      "  if (curve == 0) {" // BT.1886
+                                      "    highp float black = pow(minimum, 1.0 / 2.4);"
+                                      "    color = (pow(light, vec3(1.0 / 2.4)) - black) / (1.0 - black);"
+                                      "  } else {"
+                                      "    light = clamp((light - minimum) / (1.0 - minimum), 0.0, 1.0);"
+                                      "    if (curve == 1) {" // sRGB
+                                      "      color = mix(light * 12.92, 1.055 * pow(light, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, light));"
+                                      "    } else {" // plain gamma, times ten
+                                      "      color = pow(light, vec3(10.0 / float(curve)));"
+                                      "    }"
+                                      "  }"
+                                      "  gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);"
+                                      "}");
     if (!m_shader->link()) {
         m_error = QStringLiteral("the colour conversion shader does not work");
         return false;
@@ -293,7 +306,23 @@ bool VulkanFrameImporter::importSlot(const void *data)
     return true;
 }
 
-void VulkanFrameImporter::draw(GLuint source, const QSize &size)
+/** @brief The curve that MLT's placebo module decoded a frame with, as the number that our shader uses.
+ *  The CPU path shows a clip's values as they are, whatever its transfer tag says. So must we. */
+static int shaderCurve(int colorTrc)
+{
+    switch (colorTrc) {
+    case mlt_color_trc_iec61966_2_1:
+        return 1;
+    case mlt_color_trc_gamma22:
+        return 22;
+    case mlt_color_trc_gamma28:
+        return 28;
+    default:
+        return 0;
+    }
+}
+
+void VulkanFrameImporter::draw(GLuint source, const QSize &size, int curve)
 {
     QOpenGLFunctions *f = m_context->functions();
     if (!m_texture || m_size != size) {
@@ -332,6 +361,7 @@ void VulkanFrameImporter::draw(GLuint source, const QSize &size)
     static const QVector2D vertices[] = {{0, 0}, {1, 0}, {0, 1}, {1, 1}};
     m_shader->bind();
     m_shader->setUniformValue("tex", 0);
+    m_shader->setUniformValue("curve", curve);
     const int vertexLocation = m_shader->attributeLocation("vertex");
     m_shader->enableAttributeArray(vertexLocation);
     m_shader->setAttributeArray(vertexLocation, vertices);
@@ -389,6 +419,10 @@ VulkanFrameImporter::Result VulkanFrameImporter::update(const SharedFrame &frame
     // The monitor shows SDR, so have HDR clips mapped to it.
     params.tone_mapping = 1;
     params.max_display_nits = 203;
+#ifdef MLT_VULKAN_EXPORT_KEEP_SDR_PRIMARIES
+    // The CPU path and rendering don't convert primaries, for example those of SD clips.
+    params.keep_sdr_primaries = 1;
+#endif
     mlt_vulkan_export_desc desc{};
     desc.size = sizeof(desc);
     if (api->render(image, &params, &desc) != 0) {
@@ -407,7 +441,7 @@ VulkanFrameImporter::Result VulkanFrameImporter::update(const SharedFrame &frame
     QOpenGLExtraFunctions *f = m_context->extraFunctions();
     const GLenum layout = GL_LAYOUT_SHADER_READ_ONLY_EXT;
     m_gl->waitSemaphore(slot.ready, 0, nullptr, 1, &slot.texture, &layout);
-    draw(slot.texture, QSize(desc.width, desc.height));
+    draw(slot.texture, QSize(desc.width, desc.height), shaderCurve(image->color_trc));
     m_gl->signalSemaphore(slot.done, 0, nullptr, 1, &slot.texture, &layout);
     // MLT's next render may wait for the done semaphore, so the signal has to reach the driver's queue before
     // submitted(). glFlush alone doesn't ensure that: Mesa can run it later on another thread. Asking for the

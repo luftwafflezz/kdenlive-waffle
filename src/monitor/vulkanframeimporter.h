@@ -85,7 +85,7 @@ private:
     bool setup();
     bool importSlot(const void *desc);
     void releaseImage(Slot &slot);
-    void draw(GLuint source, const QSize &size);
+    void draw(GLuint source, const QSize &size, int curve);
     Result fail(const QString &error);
 
     std::unique_ptr<Functions> m_gl;
