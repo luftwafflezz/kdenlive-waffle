@@ -1626,7 +1626,8 @@ void MainWindow::slotShowPreferencePage(Kdenlive::ConfigPage page, int option)
         pCore->projectManager()->slotResetConsumers(fullReset);
     });
     connect(dialog, &KdenliveSettingsDialog::checkTabPosition, this, &MainWindow::slotCheckTabPosition);
-    connect(dialog, &KdenliveSettingsDialog::restartKdenlive, this, &MainWindow::slotRestart);
+    // Queued, so that the dialog has saved the settings and is done before all windows are closed
+    connect(dialog, &KdenliveSettingsDialog::restartKdenlive, this, &MainWindow::slotRestart, Qt::QueuedConnection);
     connect(dialog, &KdenliveSettingsDialog::updateLibraryFolder, pCore.get(), &Core::updateLibraryPath);
     connect(dialog, &KdenliveSettingsDialog::resetView, this, &MainWindow::resetTimelineTracks);
     connect(KdenliveSettings::self(), &KdenliveSettings::window_backgroundChanged, pCore->monitorManager(), &MonitorManager::updateBgColor);

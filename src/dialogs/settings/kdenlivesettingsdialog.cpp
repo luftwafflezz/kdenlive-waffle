@@ -1159,12 +1159,26 @@ void KdenliveSettingsDialog::updateWidgets()
 #endif /* USE_JOGSHUTTLE */
 }
 
+bool KdenliveSettingsDialog::confirmGpuPreviewChange()
+{
+    if (m_configSdl.kcfg_gpu_preview->isChecked() == KdenliveSettings::gpu_preview()) {
+        return false;
+    }
+    if (KMessageBox::warningContinueCancel(this, i18n("Kdenlive must be restarted to change this setting")) == KMessageBox::Continue) {
+        return true;
+    }
+    m_configSdl.kcfg_gpu_preview->setChecked(KdenliveSettings::gpu_preview());
+    return false;
+}
+
 void KdenliveSettingsDialog::accept()
 {
     if (m_pw->selectedProfile().isEmpty()) {
         KMessageBox::error(this, i18n("Please select a video profile"));
         return;
     }
+    // Ask now: once accepted, the dialog is about to be deleted and cannot be the parent of a question
+    m_restartConfirmed = confirmGpuPreviewChange();
     Kdenlive::ConfigPage page = Kdenlive::NoPage;
     auto *current = currentPage();
     if (current == m_pageMisc) {
@@ -1557,15 +1571,9 @@ void KdenliveSettingsDialog::updateSettings()
     }
 #endif
 
-    bool restart = false;
-    if (m_configSdl.kcfg_gpu_preview->isChecked() != KdenliveSettings::gpu_preview()) {
-        // GPU setting was changed, we need to restart Kdenlive or everything will be corrupted
-        if (KMessageBox::warningContinueCancel(this, i18n("Kdenlive must be restarted to change this setting")) == KMessageBox::Continue) {
-            restart = true;
-        } else {
-            m_configSdl.kcfg_gpu_preview->setChecked(KdenliveSettings::gpu_preview());
-        }
-    }
+    // True when accept() already asked, which it does before the dialog closes
+    const bool restart = m_restartConfirmed || confirmGpuPreviewChange();
+    m_restartConfirmed = false;
 
     if (m_configTimeline.kcfg_trackheight->value() != KdenliveSettings::trackheight()) {
         KdenliveSettings::setTrackheight(m_configTimeline.kcfg_trackheight->value());
