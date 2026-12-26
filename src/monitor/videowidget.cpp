@@ -901,8 +901,10 @@ int VideoWidget::reconfigure()
         */
         int fps = qRound(pCore->getCurrentFps());
         if (qstrcmp(m_consumer->get("mlt_image_format"), "vulkan") == 0) {
-            // These frames use video memory, about 25 MB each in 1080p
-            m_consumer->set("buffer", qMax(10, fps / 4));
+            // These frames use video memory, 8 MB or more each in 1080p, so keep
+            // fewer of them. Playback did not skip with 2 and 1 either.
+            m_consumer->set("buffer", qMax(6, fps / 7));
+            m_consumer->set("video_queue", 4);
         } else {
             m_consumer->set("buffer", qMax(25, fps));
         }
