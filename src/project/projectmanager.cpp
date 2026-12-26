@@ -2720,7 +2720,7 @@ void ProjectManager::releaseProjectLock()
 
 void ProjectManager::clearLockFile()
 {
-    QFile lockFile(QDir::temp().absoluteFilePath(QStringLiteral("kdenlivelock")));
+    QFile lockFile(QDir::temp().absoluteFilePath(QStringLiteral("kdenlive-wafflelock")));
     if (lockFile.exists()) {
         lockFile.remove();
     }

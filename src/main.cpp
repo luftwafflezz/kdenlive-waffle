@@ -133,7 +133,7 @@ static void resetConfig()
     }
 
     // Delete xml ui rc file
-    const QString configFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("kxmlgui5/kdenlive-waffle/kdenliveui.rc"));
+    const QString configFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("kxmlgui5/kdenlive-waffle/kdenlive-waffleui.rc"));
 
     if (configFile.isEmpty()) {
         return;
@@ -152,7 +152,7 @@ static void resetConfig()
         if (!shortcuts.isNull()) {
             qDebug() << "==== FOUND CUSTOM SHORTCUTS!!!";
             // Copy the original settings and append custom shortcuts
-            QFile f2(QStringLiteral(":/kxmlgui5/kdenlive-waffle/kdenliveui.rc"));
+            QFile f2(QStringLiteral(":/kxmlgui5/kdenlive-waffle/kdenlive-waffleui.rc"));
             if (f2.exists() && f2.open(QIODevice::ReadOnly)) {
                 QDomDocument doc2;
                 doc2.setContent(&f2);

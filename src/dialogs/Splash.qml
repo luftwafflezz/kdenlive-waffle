@@ -57,7 +57,7 @@ Window {
     visible: true
     color: "transparent"
     flags: Qt.Window | Qt.FramelessWindowHint
-    title: "Kdenlive"
+    title: "KdenLive-waffle"
     minimumWidth: splashContent.implicitWidth
     minimumHeight: splashContent.implicitHeight
     width: splashContent.implicitWidth
@@ -238,7 +238,7 @@ Window {
                     anchors.right: parent.right
                     anchors.margins: 10
                     color: "#FFFFFF"
-                    text: KI18n.i18n("Made by KDE")
+                    text: "Based on Kdenlive by KDE"
                 }
 
                 // Made By KDE
@@ -653,7 +653,7 @@ Window {
                     id: kdenliveid
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    text: KI18n.i18n("Kdenlive") + " " + splash.version
+                    text: "KdenLive-waffle " + splash.version
                 }
 
             }

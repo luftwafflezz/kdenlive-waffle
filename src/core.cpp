@@ -166,7 +166,7 @@ bool Core::build(LinuxPackageType packageType, bool testMode, bool debugMode, bo
         firstRun = !initialGroup.exists();
         // TODO: Check for upgrades
 
-        QFile lockFile(QDir::temp().absoluteFilePath(QStringLiteral("kdenlivelock")));
+        QFile lockFile(QDir::temp().absoluteFilePath(QStringLiteral("kdenlive-wafflelock")));
         if (lockFile.exists()) {
             // a previous instance crashed, propose some actions
             if (KdenliveSettings::gpu_accel()) {
@@ -179,8 +179,8 @@ bool Core::build(LinuxPackageType packageType, bool testMode, bool debugMode, bo
             } else {
                 // if first run, no need to reset config, keep lock file
                 if (firstRun) {
-                    const QString configFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("kxmlgui5/kdenlive-waffle/kdenliveui.rc"));
-                    // Check if a previous kdenliveui.rc file exists, so propose to erase
+                    const QString configFile = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("kxmlgui5/kdenlive-waffle/kdenlive-waffleui.rc"));
+                    // Check if a previous kdenlive-waffleui.rc file exists, so propose to erase
                     showRecovery = !configFile.isEmpty();
                 } else {
                     showRecovery = true;
@@ -294,7 +294,7 @@ void Core::buildSplash(bool firstRun, bool showWelcome, bool showCrashRecovery, 
             if (m_splash->hasEventLoop() || !m_guiConstructed) {
                 QMetaObject::invokeMethod(this, "cleanRestart", Qt::QueuedConnection, Q_ARG(bool, false));
             } else {
-                QFile lockFile(QDir::temp().absoluteFilePath(QStringLiteral("kdenlivelock")));
+                QFile lockFile(QDir::temp().absoluteFilePath(QStringLiteral("kdenlive-wafflelock")));
                 lockFile.remove();
                 m_splash->deleteLater();
                 delete m_mainWindow;
@@ -508,7 +508,7 @@ void Core::cleanRestart(bool cleanAndRestart)
     qDebug() << "::: STARTING CLEAN RESTART: " << cleanAndRestart;
     delete m_splash;
     m_loop.quit();
-    QFile lockFile(QDir::temp().absoluteFilePath(QStringLiteral("kdenlivelock")));
+    QFile lockFile(QDir::temp().absoluteFilePath(QStringLiteral("kdenlive-wafflelock")));
     lockFile.remove();
     int timeout = 0;
     if (cleanAndRestart) {

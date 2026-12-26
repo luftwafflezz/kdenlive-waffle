@@ -120,7 +120,7 @@ Window {
                     id: kdelabel
                     anchors.verticalCenter: kdelogo.verticalCenter
                     anchors.left: kdelogo.right
-                    text: KI18n.i18n("Made by KDE")
+                    text: "Based on Kdenlive by KDE"
                     color: "#ffffff"
                 }
             }
@@ -148,7 +148,7 @@ Window {
             anchors.right: buttonBar.right
             anchors.rightMargin: 10
             anchors.verticalCenter: buttonBar.verticalCenter
-            text: KI18n.i18n("Kdenlive") + " " + splash.version
+            text: "KdenLive-waffle " + splash.version
         }
         MouseArea {
             anchors.fill: parent

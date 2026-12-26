@@ -1,6 +1,6 @@
 <RCC>
     <qresource prefix="/kxmlgui5/kdenlive-waffle">
-        <file>kdenliveui.rc</file>
+        <file alias="kdenlive-waffleui.rc">kdenliveui.rc</file>
     </qresource>
     <qresource prefix="/data">
         <file alias="included_effects.txt">../data/included_effects.txt</file>
