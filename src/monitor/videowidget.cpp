@@ -900,7 +900,12 @@ int VideoWidget::reconfigure()
 #endif
         */
         int fps = qRound(pCore->getCurrentFps());
-        m_consumer->set("buffer", qMax(25, fps));
+        if (qstrcmp(m_consumer->get("mlt_image_format"), "vulkan") == 0) {
+            // These frames use video memory, about 25 MB each in 1080p
+            m_consumer->set("buffer", qMax(10, fps / 4));
+        } else {
+            m_consumer->set("buffer", qMax(25, fps));
+        }
         m_consumer->set("prefill", 6);
         m_consumer->set("drop_max", fps / 4);
         m_consumer->set("scrub_audio", KdenliveSettings::audio_scrub());
