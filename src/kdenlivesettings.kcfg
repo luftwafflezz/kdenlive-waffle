@@ -531,6 +531,10 @@
     </group>
 
     <group name="sdl">
+    <entry name="gpu_preview" type="Bool">
+      <label>Decode and show the monitors' video on the GPU, using Vulkan.</label>
+      <default>false</default>
+    </entry>
     <entry name="gpu_accel" type="Bool">
       <label>Use Movit for GPU accelerated display and effects.</label>
       <default>false</default>

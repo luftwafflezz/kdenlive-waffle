@@ -15,6 +15,7 @@
 #include "videowidget.h"
 #include "bin/model/markersortmodel.h"
 #include "core.h"
+#include "gpupreview.h"
 #include "kdenlivesettings.h"
 #include "monitor/monitor.h"
 #include "monitor/view/qmliconprovider.hpp"
@@ -867,7 +868,8 @@ int VideoWidget::reconfigure()
             }
         } else {
             // A & B
-            m_consumer->set("mlt_image_format", "yuv422");
+            const bool gpuFrames = GpuPreview::isActive() && !serviceName.startsWith(QLatin1String("decklink"));
+            m_consumer->set("mlt_image_format", gpuFrames ? "vulkan" : "yuv422");
         }
         m_displayEvent.reset(m_consumer->listen("consumer-frame-show", this, mlt_listener(on_frame_show)));
 
@@ -898,7 +900,14 @@ int VideoWidget::reconfigure()
 #endif
         */
         int fps = qRound(pCore->getCurrentFps());
-        m_consumer->set("buffer", qMax(25, fps));
+        if (qstrcmp(m_consumer->get("mlt_image_format"), "vulkan") == 0) {
+            // These frames use video memory, 8 MB or more each in 1080p, so keep
+            // fewer of them. Playback did not skip with 2 and 1 either.
+            m_consumer->set("buffer", qMax(6, fps / 7));
+            m_consumer->set("video_queue", 4);
+        } else {
+            m_consumer->set("buffer", qMax(25, fps));
+        }
         m_consumer->set("prefill", 6);
         m_consumer->set("drop_max", fps / 4);
         m_consumer->set("scrub_audio", KdenliveSettings::audio_scrub());

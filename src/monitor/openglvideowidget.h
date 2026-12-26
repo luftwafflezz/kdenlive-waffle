@@ -6,6 +6,7 @@
 #pragma once
 
 #include "videowidget.h"
+#include "vulkanframeimporter.h"
 
 #include <QOffscreenSurface>
 #include <QOpenGLContext>
@@ -29,6 +30,18 @@ public Q_SLOTS:
 
 private:
     void createShader();
+#if KDENLIVE_VULKAN_PREVIEW
+    /** @brief Bring the current frame into m_importer if it is a new one
+     *  @returns true if the importer has a texture to draw, false to use the CPU path */
+    bool updateGpuFrame();
+    void releaseImporter();
+
+    VulkanFrameImporter m_importer;
+    std::unique_ptr<QOpenGLShaderProgram> m_rgbShader;
+    /** @brief m_sharedFrame was not brought into m_importer yet */
+    bool m_gpuFramePending{false};
+    int m_gpuBusyCount{0};
+#endif
 
     QOffscreenSurface m_offscreenSurface;
     std::unique_ptr<QOpenGLShaderProgram> m_shader;

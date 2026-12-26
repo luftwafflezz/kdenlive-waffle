@@ -53,6 +53,10 @@ protected Q_SLOTS:
     bool hasChanged() override;
     void accept() override;
 
+private:
+    /** @brief If the GPU preview setting was changed, ask to restart. Puts the setting back and returns false if the user refuses */
+    bool confirmGpuPreviewChange();
+
 private Q_SLOTS:
     void slotCheckShuttle(int state = 0);
     void slotUpdateShuttleDevice(int ix = 0);
@@ -124,6 +128,8 @@ private:
     KProcess m_readProcess;
     bool m_modified;
     bool m_shuttleModified;
+    /** @brief The user agreed to restart for the GPU preview setting when pressing OK */
+    bool m_restartConfirmed{false};
     bool m_voskUpdated;
     bool m_breezeDragFromTitlebarOnly{false};
 
